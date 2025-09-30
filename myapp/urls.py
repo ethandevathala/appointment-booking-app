@@ -7,3 +7,4 @@ urlpatterns = [
     path('payment_success/', views.payment_success, name='payment_success'),
     # Add other paths as necessary
 ]
+

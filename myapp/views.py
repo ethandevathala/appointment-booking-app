@@ -40,3 +40,6 @@ def confirm_payment(request):
 
 def payment_success(request):
     return render(request, 'payment_success.html')
+
+
+# This is a comment to make a small change in dev

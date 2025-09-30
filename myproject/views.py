@@ -3,10 +3,12 @@ from django.http import JsonResponse
 from myapp.models import Appointment
 import stripe
 from myapp.forms import AppointmentForm
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 
-stripe.api_key = 'sk_test_51SCpzh3uYsetuTg2ExG8cA4P4oAUGMbdaLlejOiYapbFl299QQskWsZMWOZecpjDw9R7A94KQPGHjq3NGnEN44n30050mxhWOky'
-
+stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
 def create_appointment(request):
     if request.method == 'POST':
         form = AppointmentForm(request.POST)

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .payment-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-field {
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        #card-element {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-container">
+    <h2>Payment Information</h2>
+    <form id="payment-form">
+        <div class="form-field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        </div>
+        <div class="form-field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your email">
+        </div>
+
+        <!-- Card Information Section -->
+        <div class="form-field">
+            <label for="card-element">Card Information</label>
+            <div id="card-element">
+                <!-- A Stripe Element will be inserted here. -->
+            </div>
+            <!-- Used to display form errors. -->
+            <div id="card-errors" class="error-message"></div>
+        </div>
+
+        <button type="submit">Submit Payment</button>
+    </form>
+</div>
+
+<!-- Include Stripe.js -->
+<script src="https://js.stripe.com/v3/"></script>
+
+<script>
+    var stripe = Stripe('pk_test_51SCpzh3uYsetuTg2JNYvXg8kWaXwRbv5SQMiIE7xRy5LNjuh9897vk175fEm4tj35Wi2KHxd02wKVEpghdFPcWoJ0027i9DPQZ');
+    var clientSecret = "{{ clientSecret }}";  // clientSecret passed from the backend
+
+    // Create an instance of the Stripe Elements
+    var elements = stripe.elements();
+    var card = elements.create("card");  // Creates a card Element
+    card.mount("#card-element");  // Mounts the card Element on the page
+
+    // Handle form submission
+    var form = document.getElementById('payment-form');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Collect the user's name and email
+        var name = document.getElementById('name').value;
+        var email = document.getElementById('email').value;
+
+        // Add additional payment details here
+        stripe.confirmCardPayment(clientSecret, {
+            payment_method: {
+                card: card,
+                billing_details: {
+                    name: name,
+                    email: email,
+                },
+            },
+        }).then(function(result) {
+            if (result.error) {
+                // Show error message to the user
+                var errorElement = document.getElementById('card-errors');
+                errorElement.textContent = result.error.message;
+            } else {
+                // Payment succeeded, redirect to the success page
+                if (result.paymentIntent.status === 'succeeded') {
+                    window.location.href = "/payment_success/";
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

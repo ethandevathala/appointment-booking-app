@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Appointment</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .appointment-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-field input[type="text"] {
+            color: #333;
+        }
+
+        .form-field input[type="email"] {
+            color: #333;
+        }
+
+        .form-field input[type="date"] {
+            color: #333;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .appointment-container {
+                padding: 20px;
+            }
+
+            button {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="appointment-container">
+    <h2>Create an Appointment</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-field">
+            <label for="provider_name">Provider Name</label>
+            {{ form.provider_name }}
+        </div>
+
+        <div class="form-field">
+            <label for="appointment_time">Appointment Time</label>
+            {{ form.appointment_time }}
+        </div>
+
+        <div class="form-field">
+            <label for="client_email">Client Email</label>
+            {{ form.client_email }}
+        </div>
+
+        <button type="submit">Create Appointment</button>
+
+        {% if form.errors %}
+            <div class="error-message">
+                Please fill out all required fields correctly.
+            </div>
+        {% endif %}
+    </form>
+</div>
+
+</body>
+</html>
